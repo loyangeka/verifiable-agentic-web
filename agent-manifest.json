@@ -1,0 +1,18 @@
+{
+  "name": "verifiable-agentic-web",
+  "version": "0.1.0",
+  "description": "Verifiable Open-Web Policy & Audit Agent: browser-native agent network where every step is frozen into a SHA-256 hash chain.",
+  "networks": [
+    {
+      "name": "risk-guard",
+      "definition": "networks/risk-guard.json",
+      "description": "Deterministic policy guardrail + audit verifier over live Solana market data (CoinGecko, Jupiter Lite, Solana RPC).",
+      "capabilities": ["market-data", "policy-check", "audit-chain", "offline-verification"],
+      "required_model_capabilities": ["chat"],
+      "supported_models": ["openai-compatible", "gemini", "openrouter", "custom"]
+    }
+  ],
+  "runtime": "js/runtime.js",
+  "consent": {"external_origins": "explicit-approval-required", "fail_closed": true},
+  "audit": {"algorithm": "SHA-256", "export": "audit-proof.json", "verifier": "verify.py"}
+}
