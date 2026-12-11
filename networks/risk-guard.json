@@ -1,0 +1,9 @@
+{
+  "name": "risk-guard",
+  "style": "neuro-san-declarative",
+  "agents": [
+    {"name": "orchestrator", "role": "front-man", "instructions": "Route user request to policy guardrail, never bypass audit chain.", "downstream": ["policy_guardrail"]},
+    {"name": "policy_guardrail", "role": "deterministic-policy", "instructions": "Apply fixed risk rules (liquidity drain, volatility, VaR) to tool data. No LLM discretion in verdict.", "downstream": ["audit_verifier"], "tools": ["coingecko", "jupiter-lite", "solana-rpc"]},
+    {"name": "audit_verifier", "role": "hash-chain", "instructions": "Freeze prompt, consent, tool calls, policy check and output into SHA-256 chain; export audit-proof.json.", "downstream": []}
+  ]
+}
