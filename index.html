@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verifiable Agentic Web — Policy & Audit Agent</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8;margin:0;padding:24px}
+.card{background:#141b33;border:1px solid #26305a;border-radius:14px;padding:18px;margin:14px 0}
+input,select,textarea,button{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #33407a;background:#0e1430;color:#e8ecf8;box-sizing:border-box}
+button{background:#30a46c;color:#fff;font-weight:700;cursor:pointer}
+pre{white-space:pre-wrap;word-break:break-all;font-size:12px}
+#consent{display:none;border-color:#e5a13d}
+</style></head><body>
+<h1>Verifiable Agentic Web</h1>
+<p>Browser-native agent network. Every step is frozen into a SHA-256 audit chain. Bring your own LLM key — the host pays nothing.</p>
+
+<div class="card"><h2>1. Configure your LLM (BYOK)</h2>
+<select id="provider"><option>openai-compatible</option><option>gemini</option><option>openrouter</option><option>custom</option></select>
+<input id="endpoint" placeholder="LLM endpoint URL (https://...)">
+<input id="apikey" type="password" placeholder="Your API key (sessionStorage only)">
+<button id="saveKey">Save to session</button></div>
+
+<div class="card"><h2>2. Ask the agent</h2>
+<textarea id="prompt" rows="3" placeholder="e.g. Check SOL market risk right now"></textarea>
+<button id="run">Run agent network</button></div>
+
+<div class="card" id="consent"><h2>Consent required</h2>
+<p id="consentText"></p>
+<button id="allow">Allow</button><button id="deny" style="background:#c0392b">Deny</button></div>
+
+<div class="card"><h2>3. Audit chain</h2><pre id="log">No steps yet.</pre>
+<button id="export">Export audit-proof.json</button></div>
+
+<script src="js/audit.js"></script>
+<script src="js/runtime.js"></script>
+</body></html>
